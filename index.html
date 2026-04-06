@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AUXÍLIO PEDRIZX 😈</title>
+    <style>
+        /* --- ESTILOS GERAIS --- */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            margin: 0; padding: 0;
+            background-color: #000; color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%; max-width: 420px; height: 100vh;
+            position: relative; display: flex; flex-direction: column;
+            padding: 20px;
+        }
+
+        /* Background Decorativo */
+        .bg-kanji {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none; opacity: 0.2;
+        }
+        .kanji { position: absolute; color: #ff0055; font-size: 18px; text-shadow: 0 0 5px #ff0055; }
+
+        /* --- TELA DE LOGIN --- */
+        #login-screen { text-align: center; z-index: 2; width: 100%; }
+        .logo-box {
+            width: 90px; height: 90px; border: 2px solid #ff0055; border-radius: 18px;
+            margin: 0 auto 20px; display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.5); background: #000;
+        }
+        .login-card {
+            border: 1.5px solid #ff0055; border-radius: 25px;
+            padding: 40px 20px; background: rgba(10, 10, 10, 0.9);
+            box-shadow: inset 0 0 15px rgba(255, 0, 85, 0.1);
+        }
+        .login-input {
+            width: 100%; padding: 15px; background: #050505; border: 1px solid #333;
+            border-radius: 12px; color: #fff; text-align: center; font-size: 16px;
+            margin-bottom: 20px; outline: none;
+        }
+        .btn-login {
+            width: 100%; padding: 15px; background-color: #ff0055; border: none;
+            border-radius: 12px; color: #fff; font-weight: bold; cursor: pointer;
+            text-transform: uppercase; box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+        }
+
+        /* --- PAINEL PRINCIPAL --- */
+        #main-panel { display: none; z-index: 2; width: 100%; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .header { text-align: center; margin-bottom: 25px; }
+        .header h1 { font-size: 22px; text-transform: uppercase; letter-spacing: 1px; }
+        .pink { color: #ff0055; text-shadow: 0 0 10px #ff0055; }
+
+        .tab-bar {
+            background: #0a0a0a; border: 1px solid #222; border-radius: 12px;
+            display: flex; justify-content: space-around; padding: 5px; margin-bottom: 20px;
+        }
+        .tab-item {
+            flex: 1; padding: 12px 5px; text-align: center; color: #888;
+            font-size: 11px; cursor: pointer; border-radius: 8px; transition: 0.3s;
+        }
+        .tab-item.active { background: #ff0055; color: #fff; box-shadow: 0 0 10px #ff0055; }
+
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+
+        /* Cards de Funções */
+        .function-card {
+            background: #0a0a0a; border: 1px solid #1a1a1a; border-radius: 12px;
+            padding: 16px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+        }
+
+        /* Switch Style */
+        .switch { position: relative; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background: #333; border-radius: 24px; transition: 0.4s;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+            background: #fff; border-radius: 50%; transition: 0.4s;
+        }
+        input:checked + .slider { background: #ff0055; }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        /* Botão Injetar */
+        .btn-inject {
+            width: 100%; padding: 18px; background: #ff0055; border: none;
+            border-radius: 15px; color: #fff; font-weight: bold; cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.5); margin-top: 20px;
+        }
+        select {
+            width: 100%; padding: 12px; background: #111; color: #fff;
+            border: 1px solid #ff0055; border-radius: 10px; margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="bg-kanji">
+            <span class="kanji" style="top:10%; left:80%">火</span>
+            <span class="kanji" style="top:30%; left:10%">勇</span>
+            <span class="kanji" style="top:50%; left:70%">龍</span>
+            <span class="kanji" style="top:80%; left:20%">忠</span>
+        </div>
+
+        <div id="login-screen">
+            <div class="logo-box">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#ff0055" stroke-width="2">
+                    <path d="M12 2l3 9h9l-7 5 3 9-8-7-8 7 3-9-7-5h9z"></path>
+                </svg>
+            </div>
+            <h1>AUXÍLIO <span class="pink">PEDRIZX</span></h1>
+            <div class="login-card">
+                <input type="text" id="keyInput" class="login-input" placeholder="ex:sensi.....">
+                <button class="btn-login" onclick="validarAcesso()">ENTRAR</button>
+                <div id="loginMsg" style="margin-top:15px; font-size:12px;"></div>
+            </div>
+        </div>
+
+        <div id="main-panel">
+            <div class="header">
+                <h1>AUXÍLIO <span class="pink">PEDRIZX 😈</span></h1>
+            </div>
+
+            <div class="tab-bar">
+                <div class="tab-item active" onclick="switchTab(event, 'aimbot')">Aimbot</div>
+                <div class="tab-item" onclick="switchTab(event, 'otimiza')">Otimização</div>
+                <div class="tab-item" onclick="switchTab(event, 'info')">Info</div>
+                <div class="tab-item" onclick="switchTab(event, 'injeta')">Injeção</div>
+            </div>
+
+            <div id="aimbot" class="content-section active">
+                <div class="function-card"><span>Sem Recuo</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="function-card"><span>Aimbot 95%Hs</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
+                <div class="function-card"><span>Aumentar Precisão</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="function-card"><span>AimFov</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            </div>
+
+            <div id="otimiza" class="content-section">
+                <div class="function-card"><span>Ativar Otimização</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+                <div class="function-card"><span>Forçar 120 Fps</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+            </div>
+
+            <div id="info" class="content-section" style="text-align:center;">
+                <p style="color:#888;">Criado por</p>
+                <h2 class="pink">@pedrizx</h2>
+                <button onclick="logout()" style="background:none; border:1px solid #444; color:#666; padding:10px; border-radius:8px; margin-top:50px;">Trocar Dispositivo</button>
+            </div>
+
+            <div id="injeta" class="content-section" style="text-align:center;">
+                <p style="color:#888;">Selecione a versão instalada:</p>
+                <select id="ffVersion">
+                    <option value="com.dts.freefireth">FREE FIRE NORMAL</option>
+                    <option value="com.dts.freefiremax">FREE FIRE MAX</option>
+                </select>
+                <button class="btn-inject" onclick="injetarEAbrir()">💉 ABRIR JOGO</button>
+                <p id="statusInj" style="margin-top:15px; font-size:11px; color:#555;">Status: Aguardando...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chaves = ["PEDRIZX-VIP-01", "SENSI-MAX-FREE", "AULX-PREMIUM-X", "HK-PEDRIZX-99", "SENS-AULX-RKLM", "MOD-PEDRIZX-G1", "VIP-SENSI-2026", "PEDR-AULX-SAFE", "SENSI-ULTRA-Z", "ALPHA-PEDRIZX-0"];
+
+        window.onload = () => { if(localStorage.getItem('hwid')) showPanel(); };
+
+        function validarAcesso() {
+            const key = document.getElementById('keyInput').value.trim().toUpperCase();
+            const msg = document.getElementById('loginMsg');
+            const saved = localStorage.getItem('hwid');
+
+            if(!chaves.includes(key)) { msg.style.color="red"; msg.innerText="KEY INVÁLIDA!"; return; }
+            if(saved && saved !== key) { msg.style.color="orange"; msg.innerText="DISPOSITIVO JÁ VINCULADO!"; return; }
+
+            localStorage.setItem('hwid', key);
+            msg.style.color="#00ff00"; msg.innerText="LOGADO! CARREGANDO...";
+            setTimeout(showPanel, 1200);
+        }
+
+        function showPanel() {
+            document.getElementById('login-screen').style.display='none';
+            document.getElementById('main-panel').style.display='block';
+        }
+
+        function switchTab(e, name) {
+            document.querySelectorAll('.content-section').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            document.getElementById(name).classList.add('active');
+            e.currentTarget.classList.add('active');
+        }
+
+        function injetarEAbrir() {
+            const pkg = document.getElementById('ffVersion').value;
+            const status = document.getElementById('statusInj');
+            status.innerHTML = "<span style='color:#ff0055'>INJETANDO DADOS...</span>";
+            
+            setTimeout(() => {
+                status.innerText = "ABRINDO JOGO...";
+                window.location.href = `intent://#Intent;package=${pkg};end`;
+                setTimeout(() => {
+                    if(confirm("Se o jogo não abriu, deseja ir para a Play Store?")) {
+                        window.location.href = `https://play.google.com/store/apps/details?id=${pkg}`;
+                    }
+                }, 3000);
+            }, 2000);
+        }
+
+        function logout() { localStorage.removeItem('hwid'); location.reload(); }
+    </script>
+</body>
+</html>

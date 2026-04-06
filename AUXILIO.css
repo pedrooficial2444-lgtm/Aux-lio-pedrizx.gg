@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Auxílio Pedrizx</title>
+    <style>
+        /* Estilização Geral (Dark Mode) */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .panel-container {
+            text-align: center;
+            width: 90%;
+            max-width: 380px;
+            z-index: 2;
+        }
+
+        /* Logo e Títulos */
+        .logo-box {
+            width: 90px;
+            height: 90px;
+            border: 2px solid #ff0000;
+            border-radius: 15px;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+
+        h1 { font-size: 24px; letter-spacing: 4px; margin: 0; }
+        .subtitle { color: #ff0000; font-weight: bold; font-size: 22px; margin-bottom: 25px; }
+
+        /* Card de Login */
+        .login-card {
+            border: 1.5px solid #ff0000;
+            border-radius: 20px;
+            padding: 30px 20px;
+            background: rgba(5, 5, 5, 0.9);
+        }
+
+        .input-label { display: block; color: #666; font-size: 11px; margin-bottom: 10px; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #ff0000;
+            text-align: center;
+            font-size: 16px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        /* Botão */
+        .btn-entrar {
+            width: 100%;
+            padding: 14px;
+            background-color: #ff0000;
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-entrar:hover { transform: scale(1.02); box-shadow: 0 0 15px #ff0000; }
+
+        /* Mensagens de Feedback */
+        #message { margin-top: 15px; font-size: 14px; min-height: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="panel-container">
+        <div class="logo-box">
+            <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#ff0000" stroke-width="2">
+                <path d="M12 2l3 9h9l-7 5 3 9-8-7-8 7 3-9-7-5h9z"></path>
+            </svg>
+        </div>
+
+        <h1>AUXÍLIO</h1>
+        <div class="subtitle">PEDRIZX</div>
+
+        <div class="login-card">
+            <span class="input-label">KEY DE ACESSO</span>
+            <input type="text" id="keyInput" placeholder="SENS-AULX-RKLM" autocomplete="off">
+            
+            <button class="btn-entrar" onclick="validarAcesso()">ENTRAR</button>
+            <div id="message"></div>
+        </div>
+    </div>
+
+    <script>
+        // Lista de chaves permitidas
+        const chavesValidas = [
+            "PEDR-IX01-AULX",
+            "SENS-AULX-RKLM",
+            "BOTA-GATE-2024"
+        ];
+
+        function validarAcesso() {
+            const input = document.getElementById('keyInput').value.trim().toUpperCase();
+            const messageDiv = document.getElementById('message');
+
+            if (chavesValidas.includes(input)) {
+                messageDiv.style.color = "#00ff00";
+                messageDiv.innerHTML = "ACESSO LIBERADO! Redirecionando...";
+                
+                // Simulação de sucesso (pode redirecionar para outro link aqui)
+                setTimeout(() => {
+                    alert("Bem-vindo ao Painel Pedrizx!");
+                }, 1000);
+            } else {
+                messageDiv.style.color = "#ff0000";
+                messageDiv.innerHTML = "KEY INVÁLIDA OU EXPIRADA!";
+                
+                // Tremer o input se errar
+                document.getElementById('keyInput').style.borderColor = "red";
+                setTimeout(() => {
+                    document.getElementById('keyInput').style.borderColor = "#333";
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
+
+
